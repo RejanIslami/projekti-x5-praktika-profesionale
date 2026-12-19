@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="cBF5FenbwjqV8p3Tf-4H" name="Page-2">
+    <mxGraphModel dx="1694" dy="1273" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sDNnBXUKivslto102ZEe-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#3700CC;strokeWidth=1;fontSize=13;fontColor=#ffffff;fillColor=#6a00ff;roundedPerimeter=1;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Frontend&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;HTML, CSS, JavaScript" vertex="1">
+          <mxGeometry height="120" width="204" x="-40" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#001DBC;strokeWidth=1;fontSize=13;fontColor=#ffffff;fillColor=#0050ef;roundedPerimeter=1;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Backend&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Perpunimi i te dhenave dhe kerkesave" vertex="1">
+          <mxGeometry height="120" width="204" x="-40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1;fontSize=13;fillColor=light-dark(transparent,#35CC87);roundedPerimeter=1;strokeColor=light-dark(#000000,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Database&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;MySQL" vertex="1">
+          <mxGeometry height="120" width="204" x="-40" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6F0000;strokeWidth=1;fontSize=13;fontColor=#ffffff;fillColor=#a20025;roundedPerimeter=1;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Perdoruesi&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; Mesimdhenesi / Koordinatori" vertex="1">
+          <mxGeometry height="120" width="204" x="-40" y="-190" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-10" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="40" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-11" parent="1" style="shape=singleArrow;direction=north;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="60" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-12" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-13" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-15" parent="1" style="shape=singleArrow;direction=north;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sDNnBXUKivslto102ZEe-16" parent="1" style="shape=singleArrow;direction=north;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="60" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
