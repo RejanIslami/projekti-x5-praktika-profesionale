@@ -164,3 +164,25 @@ në praktikat.
 
 Tabelat lidhen nëpërmjet PK dhe FK,
 duke reduktuar përsëritjen e të dhënave.
+
+
+## 8. Krijimi i bazës së të dhënave
+
+Baza praktika_profesionale është krijuar në MariaDB
+nëpërmjet XAMPP dhe phpMyAdmin.
+
+- schema.sql – krijon tri tabelat dhe rregullat e tyre.
+- seed.sql – shton pesë rreshta në secilën tabelë.
+
+Të dy file-t janë ekzekutuar me sukses.
+Gjithsej janë regjistruar 15 rreshta fiktivë.
+
+## 9. Testimi i bazës së të dhënave
+
+| Testi | Vlera e gabuar | Rezultati | Statusi |
+|---|---|---|---|
+| FK | nxenesi_id = 999 | Gabimi #1452 | Kaluar |
+| CHECK | oret = 1500 | Gabimi #4025 | Kaluar |
+
+Në të dyja rastet baza refuzoi të dhënat e gabuara.
+Kufizimet FK dhe CHECK funksionojnë siç duhet.
