@@ -61,8 +61,21 @@ function shfaqPraktikat() {
             rreshti.appendChild(qeliza);
         }
 
-        const veprimet = document.createElement("td");
-        rreshti.appendChild(veprimet);
+       const veprimet = document.createElement("td");
+
+const btnEdit = document.createElement("button");
+btnEdit.textContent = "Ndrysho";
+btnEdit.className = "edit-btn";
+btnEdit.addEventListener("click", () => ndryshoPraktiken(praktika.id));
+
+const btnDelete = document.createElement("button");
+btnDelete.textContent = "Fshi";
+btnDelete.className = "delete-btn";
+btnDelete.addEventListener("click", () => fshiPraktiken(praktika.id));
+
+veprimet.appendChild(btnEdit);
+veprimet.appendChild(btnDelete);
+rreshti.appendChild(veprimet);
 
         lista.appendChild(rreshti);
     }
@@ -94,3 +107,127 @@ function perditesoStatistikat() {
 kerkimi.addEventListener("input", shfaqPraktikat);
 
 shfaqPraktikat();
+
+const form = document.getElementById("praktikaForm");
+const mesazhi = document.getElementById("mesazhi");
+const submitBtn = document.getElementById("submitBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+
+let editId = null;
+
+form.noValidate = true;
+
+function shfaqMesazh(teksti, lloji) {
+    mesazhi.textContent = teksti;
+    mesazhi.className = lloji;
+}
+
+function pastroFormularin() {
+    form.reset();
+    editId = null;
+    submitBtn.textContent = "Shto praktikën";
+    cancelBtn.hidden = true;
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const emri = document.getElementById("emri").value.trim();
+    const mbiemri = document.getElementById("mbiemri").value.trim();
+    const klasa = document.getElementById("klasa").value.trim();
+    const kompania = document.getElementById("kompania").value.trim();
+    const dataFillimit = document.getElementById("dataFillimit").value;
+    const dataMbarimit = document.getElementById("dataMbarimit").value;
+    const oretInput = document.getElementById("oret").value;
+    const oret = Number(oretInput);
+    const statusi = document.getElementById("statusi").value;
+
+    if (!emri || !mbiemri || !klasa || !kompania ||
+        !dataFillimit || !dataMbarimit || oretInput === "") {
+        shfaqMesazh("Plotëso të gjitha fushat.", "error");
+        return;
+    }
+
+    if (!Number.isInteger(oret) || oret < 0 || oret > 1000) {
+        shfaqMesazh("Orët duhet të jenë nga 0 deri në 1000.", "error");
+        return;
+    }
+
+    if (dataMbarimit < dataFillimit) {
+        shfaqMesazh("Data e mbarimit nuk mund të jetë para fillimit.", "error");
+        return;
+    }
+
+    if (emri.length > 50 || mbiemri.length > 50 ||
+        klasa.length > 10 || kompania.length > 100) {
+        shfaqMesazh("Teksti tejkalon gjatësinë e lejuar.", "error");
+        return;
+    }
+
+    if (!["Në proces", "Përfunduar"].includes(statusi)) {
+        shfaqMesazh("Statusi nuk është i vlefshëm.", "error");
+        return;
+    }
+
+    const teDhenat = {
+        emri, mbiemri, klasa, kompania,
+        dataFillimit, dataMbarimit, oret, statusi
+    };
+
+    if (editId === null) {
+        const id = Math.max(0, ...praktikat.map(p => p.id)) + 1;
+        praktikat.push({ id, ...teDhenat });
+        shfaqMesazh("Praktika u shtua me sukses.", "success");
+    } else {
+        praktikat = praktikat.map(p =>
+            p.id === editId ? { id: editId, ...teDhenat } : p
+        );
+
+        shfaqMesazh("Praktika u ndryshua me sukses.", "success");
+    }
+
+    pastroFormularin();
+    kerkimi.value = "";
+    shfaqPraktikat();
+});
+
+function ndryshoPraktiken(id) {
+    const praktika = praktikat.find(p => p.id === id);
+
+    if (!praktika) return;
+
+    editId = id;
+
+    document.getElementById("emri").value = praktika.emri;
+    document.getElementById("mbiemri").value = praktika.mbiemri;
+    document.getElementById("klasa").value = praktika.klasa;
+    document.getElementById("kompania").value = praktika.kompania;
+    document.getElementById("dataFillimit").value = praktika.dataFillimit;
+    document.getElementById("dataMbarimit").value = praktika.dataMbarimit;
+    document.getElementById("oret").value = praktika.oret;
+    document.getElementById("statusi").value = praktika.statusi;
+
+    submitBtn.textContent = "Ruaj ndryshimet";
+    cancelBtn.hidden = false;
+    mesazhi.textContent = "";
+
+    form.scrollIntoView({ behavior: "smooth" });
+}
+
+function fshiPraktiken(id) {
+    if (confirm("A dëshiron ta fshish këtë praktikë?")) {
+        praktikat = praktikat.filter(p => p.id !== id);
+
+        if (editId === id) {
+            pastroFormularin();
+        }
+
+        shfaqPraktikat();
+        shfaqMesazh("Praktika u fshi me sukses.", "success");
+    }
+}
+
+cancelBtn.addEventListener("click", function() {
+    pastroFormularin();
+    mesazhi.textContent = "";
+});
