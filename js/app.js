@@ -84,22 +84,33 @@ function shfaqPraktikat() {
             rreshti.appendChild(qeliza);
         }
 
-       const veprimet = document.createElement("td");
+        const veprimet = document.createElement("td");
 
-const btnEdit = document.createElement("button");
-btnEdit.textContent = "Ndrysho";
-btnEdit.className = "edit-btn";
-btnEdit.addEventListener("click", () => ndryshoPraktiken(praktika.id));
+        const btnEdit = document.createElement("button");
+        btnEdit.textContent = "Ndrysho";
+        btnEdit.className = "edit-btn";
+        btnEdit.addEventListener("click", () => ndryshoPraktiken(praktika.id));
 
-const btnDelete = document.createElement("button");
-btnDelete.textContent = "Fshi";
-btnDelete.className = "delete-btn";
-btnDelete.addEventListener("click", () => fshiPraktiken(praktika.id));
+        const btnDelete = document.createElement("button");
+        btnDelete.textContent = "Fshi";
+        btnDelete.className = "delete-btn";
+        btnDelete.addEventListener("click", () => fshiPraktiken(praktika.id));
 
-veprimet.appendChild(btnEdit);
-veprimet.appendChild(btnDelete);
-rreshti.appendChild(veprimet);
+        veprimet.appendChild(btnEdit);
+        veprimet.appendChild(btnDelete);
+        rreshti.appendChild(veprimet);
 
+        lista.appendChild(rreshti);
+    }
+    if (lista.children.length === 0) {
+        const rreshti = document.createElement("tr");
+        const qeliza = document.createElement("td");
+
+        qeliza.colSpan = 7;
+        qeliza.textContent = "Nuk u gjet asnjë praktikë.";
+        qeliza.style.textAlign = "center";
+
+        rreshti.appendChild(qeliza);
         lista.appendChild(rreshti);
     }
 
@@ -152,7 +163,7 @@ function pastroFormularin() {
     cancelBtn.hidden = true;
 }
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const emri = document.getElementById("emri").value.trim();
@@ -252,7 +263,7 @@ function fshiPraktiken(id) {
     }
 }
 
-cancelBtn.addEventListener("click", function() {
+cancelBtn.addEventListener("click", function () {
     pastroFormularin();
     mesazhi.textContent = "";
 });
