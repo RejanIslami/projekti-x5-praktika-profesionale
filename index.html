@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktika Profesionale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Menaxhimi i Praktikës Profesionale</h1>
+    </header>
+
+    <main>
+
+        <section class="statistikat" aria-label="Statistikat">
+            <div class="stat">
+                <h2>Gjithsej praktika</h2>
+                <p id="totalPraktika">0</p>
+            </div>
+
+            <div class="stat">
+                <h2>Praktika të përfunduara</h2>
+                <p id="totalPerfunduar">0</p>
+            </div>
+
+            <div class="stat">
+                <h2>Orët e përfunduara</h2>
+                <p id="totalOre">0</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Regjistro praktikën</h2>
+
+            <form id="praktikaForm">
+                <div class="form-grid">
+
+                    <div>
+                        <label for="emri">Emri i nxënësit</label>
+                        <input id="emri" type="text" maxlength="50" required>
+                    </div>
+
+                    <div>
+                        <label for="mbiemri">Mbiemri</label>
+                        <input id="mbiemri" type="text" maxlength="50" required>
+                    </div>
+
+                    <div>
+                        <label for="klasa">Klasa</label>
+                        <input id="klasa" type="text" maxlength="10" required>
+                    </div>
+
+                    <div>
+                        <label for="kompania">Kompania</label>
+                        <input id="kompania" type="text" maxlength="100" required>
+                    </div>
+
+                    <div>
+                        <label for="dataFillimit">Data e fillimit</label>
+                        <input id="dataFillimit" type="date" required>
+                    </div>
+
+                    <div>
+                        <label for="dataMbarimit">Data e mbarimit</label>
+                        <input id="dataMbarimit" type="date" required>
+                    </div>
+
+                    <div>
+                        <label for="oret">Numri i orëve</label>
+                        <input id="oret" type="number" min="0" max="1000" step="1" required>
+                    </div>
+
+                    <div>
+                        <label for="statusi">Statusi</label>
+                        <select id="statusi" required>
+                            <option value="Në proces">Në proces</option>
+                            <option value="Përfunduar">Përfunduar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="submitBtn" type="submit">
+                    Shto praktikën
+                </button>
+
+                <button id="cancelBtn" type="button" hidden>
+                    Anulo ndryshimin
+                </button>
+
+                <p id="mesazhi" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Lista e praktikave</h2>
+
+            <label for="kerkimi">Kërko praktikën</label>
+            <input id="kerkimi" type="search"
+                   placeholder="Kërko nxënësin ose kompaninë...">
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nxënësi</th>
+                            <th>Klasa</th>
+                            <th>Kompania</th>
+                            <th>Periudha</th>
+                            <th>Orët</th>
+                            <th>Statusi</th>
+                            <th>Veprimet</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaPraktikave"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Praktika Profesionale – Projekt shkollor X-5</p>
+        <p>Vetëm për përdorim demonstrues me të dhëna fiktive.</p>
+    </footer>
+
+</body>
+</html>
