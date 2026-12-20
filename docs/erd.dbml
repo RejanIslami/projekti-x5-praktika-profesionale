@@ -1,0 +1,29 @@
+Table nxenesit {
+  nxenesi_id int [pk, increment]
+  emri varchar(50) [not null]
+  mbiemri varchar(50) [not null]
+  klasa varchar(10) [not null]
+}
+
+Table kompanite {
+  kompania_id int [pk, increment]
+  emri varchar(100) [not null]
+  lokacioni varchar(100) [not null]
+
+  indexes {
+    (emri, lokacioni) [unique]
+  }
+}
+
+Table praktikat {
+  praktika_id int [pk, increment]
+  nxenesi_id int [not null]
+  kompania_id int [not null]
+  data_fillimit date [not null]
+  data_mbarimit date [not null]
+  oret int [not null, default: 0]
+  statusi varchar(20) [not null, default: 'Në proces']
+}
+
+Ref: nxenesit.nxenesi_id < praktikat.nxenesi_id
+Ref: kompanite.kompania_id < praktikat.kompania_id
