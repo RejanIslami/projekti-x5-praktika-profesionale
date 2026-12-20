@@ -29,16 +29,17 @@ krijohet dhe testohet veçmas në XAMPP.
 2. Analiza – Identifikova problemin, përdoruesit
    dhe nevojat e tyre.
 
-3. Dizajnimi – Do të krijoj diagramet, strukturën
+3. Dizajnimi – Krijova diagramet, strukturën
    e bazës së të dhënave dhe pamjen e aplikacionit.
 
-4. Programimi – Do të zhvilloj aplikacionin duke
+4. Programimi – Zhvillova aplikacionin duke
    përdorur HTML, CSS dhe JavaScript.
 
-5. Testimi – Do të kontrolloj funksionet e aplikacionit
-   dhe do të korrigjoj gabimet.
+5. Testimi – Kontrollova funksionet e aplikacionit
+   dhe verifikova rezultatet e testimit.
 
-6. Publikimi – Do ta publikoj aplikacionin në GitHub Pages.
+6. Publikimi – Publikova aplikacionin në GitHub Pages
+   dhe kontrollova funksionimin e tij online.
 
 7. Mirëmbajtja – Pas publikimit, aplikacioni mund të
    përditësohet dhe të përmirësohet sipas nevojës.

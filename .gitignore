@@ -1,0 +1,15 @@
+# File te perkohshme
+*.tmp
+*.log
+
+# File te sistemit
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Konfigurime lokale
+.vscode/
+
+# Te dhena sensitive
+.env
+.env.*
