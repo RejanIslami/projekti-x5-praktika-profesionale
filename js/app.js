@@ -25,6 +25,29 @@ let praktikat = [
         dataMbarimit: "2026-12-30", oret: 20, statusi: "Në proces"
     }
 ];
+const storageKey = "praktikaProfesionale";
+
+try {
+    const teRuajtura = localStorage.getItem(storageKey);
+
+    if (teRuajtura !== null) {
+        const listaERuajtur = JSON.parse(teRuajtura);
+
+        if (Array.isArray(listaERuajtur)) {
+            praktikat = listaERuajtur;
+        }
+    }
+} catch (error) {
+    console.warn("Të dhënat e ruajtura nuk mund të lexohen.");
+}
+
+function ruajTeDhenat() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(praktikat));
+    } catch (error) {
+        shfaqMesazh("Të dhënat nuk mund të ruhen në shfletues.", "error");
+    }
+}
 
 const lista = document.getElementById("listaPraktikave");
 const kerkimi = document.getElementById("kerkimi");
@@ -188,6 +211,7 @@ form.addEventListener("submit", function(event) {
 
     pastroFormularin();
     kerkimi.value = "";
+    ruajTeDhenat();
     shfaqPraktikat();
 });
 
@@ -224,6 +248,7 @@ function fshiPraktiken(id) {
 
         shfaqPraktikat();
         shfaqMesazh("Praktika u fshi me sukses.", "success");
+        ruajTeDhenat();
     }
 }
 
